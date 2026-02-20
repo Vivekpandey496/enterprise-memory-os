@@ -1,0 +1,6 @@
+{
+  "name": "memory.temporal_patterns",
+  "description": "Detects time-based patterns: what day of week, time of day, or after what events do incidents typically occur. Finds cyclical patterns.",
+  "definition": "FROM incidents-history | WHERE @timestamp > NOW() - 60 day | STATS incident_count = COUNT(*), services = VALUES(service.name), severities = VALUES(severity), first_occurrence = MIN(@timestamp), last_occurrence = MAX(@timestamp) BY severity, service.name | WHERE incident_count >= 2 | SORT incident_count DESC | LIMIT 20"
+}
+

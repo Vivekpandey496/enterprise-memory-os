@@ -1,0 +1,6 @@
+{
+  "name": "memory.historical_incident_patterns",
+  "description": "Analyzes ALL historical incidents to find recurring patterns, similar failures, and learns from past resolutions. This is the organizational memory - it remembers everything.",
+  "definition": "FROM incidents-history | WHERE @timestamp > NOW() - 90 day | STATS incident_count = COUNT(*), first_occurrence = MIN(@timestamp), last_occurrence = MAX(@timestamp), services_affected = VALUES(service.name), incident_titles = VALUES(title) BY severity, resolution | WHERE incident_count > 1 | SORT incident_count DESC | LIMIT 20"
+}
+

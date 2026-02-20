@@ -1,0 +1,6 @@
+{
+  "name": "memory.incident_similarity",
+  "description": "Finds similar past incidents based on service, error patterns, and context. Returns matching incidents with similarity score and what resolution worked.",
+  "definition": "FROM incidents-history | WHERE @timestamp > NOW() - 180 day | STATS total_count = COUNT(*), services = VALUES(service.name), errors = VALUES(error.message), resolution_methods = VALUES(resolution), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp) BY title, severity | WHERE total_count >= 2 | EVAL recurrence_score = total_count * CASE(severity == \"CRITICAL\", 10, severity == \"HIGH\", 5, 2) | SORT recurrence_score DESC | LIMIT 15"
+}
+

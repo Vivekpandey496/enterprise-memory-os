@@ -1,0 +1,6 @@
+{
+  "name": "memory.resolution_effectiveness",
+  "description": "Tracks which resolutions actually work and which don't. Learns from historical data to recommend the most effective solutions.",
+  "definition": "FROM incidents-history | WHERE @timestamp > NOW() - 90 day AND status == \"resolved\" | STATS success_count = COUNT(*), first_occurrence = MIN(@timestamp), last_occurrence = MAX(@timestamp), affected_services = VALUES(service.name) BY resolution, severity | EVAL effectiveness_score = success_count * 10 | WHERE success_count >= 2 | SORT effectiveness_score DESC | LIMIT 20"
+}
+

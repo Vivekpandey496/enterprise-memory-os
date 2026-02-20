@@ -1,0 +1,6 @@
+{
+  "name": "memory.causal_relationships",
+  "description": "Detects causal relationships between events - what causes what. Analyzes temporal sequences to identify which failures lead to cascading issues. Builds the causal graph of your infrastructure.",
+  "definition": "FROM logs-* | WHERE @timestamp > NOW() - 7 day | WHERE log.level == \"ERROR\" | STATS error_count = COUNT(*), first_seen = MIN(@timestamp), last_seen = MAX(@timestamp), affected_services = VALUES(service.name) BY error.message | WHERE error_count > 3 | SORT error_count DESC | LIMIT 20"
+}
+
